@@ -1,5 +1,5 @@
 /*
- * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features
+ * Please refer to https://docs.envio.dev for a thorough guide on all Envio indexer features.
  */
 import {
   AdminUpgradeabilityProxy,
@@ -67,25 +67,29 @@ AdminUpgradeabilityProxy.ApprovalForAll.handler(async ({ event, context }) => {
   context.AdminUpgradeabilityProxy_ApprovalForAll.set(entity);
 });
 
-AdminUpgradeabilityProxy.EventMinterAdded.handler(async ({ event, context }) => {
-  const entity: AdminUpgradeabilityProxy_EventMinterAdded = {
-    id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
-    eventId: event.params.eventId,
-    account: event.params.account,
-  };
+AdminUpgradeabilityProxy.EventMinterAdded.handler(
+  async ({ event, context }) => {
+    const entity: AdminUpgradeabilityProxy_EventMinterAdded = {
+      id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
+      eventId: event.params.eventId,
+      account: event.params.account,
+    };
 
-  context.AdminUpgradeabilityProxy_EventMinterAdded.set(entity);
-});
+    context.AdminUpgradeabilityProxy_EventMinterAdded.set(entity);
+  }
+);
 
-AdminUpgradeabilityProxy.EventMinterRemoved.handler(async ({ event, context }) => {
-  const entity: AdminUpgradeabilityProxy_EventMinterRemoved = {
-    id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
-    eventId: event.params.eventId,
-    account: event.params.account,
-  };
+AdminUpgradeabilityProxy.EventMinterRemoved.handler(
+  async ({ event, context }) => {
+    const entity: AdminUpgradeabilityProxy_EventMinterRemoved = {
+      id: `${event.chainId}_${event.block.number}_${event.logIndex}`,
+      eventId: event.params.eventId,
+      account: event.params.account,
+    };
 
-  context.AdminUpgradeabilityProxy_EventMinterRemoved.set(entity);
-});
+    context.AdminUpgradeabilityProxy_EventMinterRemoved.set(entity);
+  }
+);
 
 AdminUpgradeabilityProxy.EventToken.handler(async ({ event, context }) => {
   const entity: AdminUpgradeabilityProxy_EventToken = {
